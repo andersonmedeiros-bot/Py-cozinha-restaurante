@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class PortfolioItem(models.Model):
+class Item(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
 
