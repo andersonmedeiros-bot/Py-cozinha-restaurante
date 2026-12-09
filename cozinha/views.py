@@ -1,3 +1,9 @@
 from django.shortcuts import render
+from .models import PortfolioItem
 
-# Create your views here.
+
+def item_list(request):
+    items = PortfolioItem.objects.all()
+    return render(request, "items/list.html", {"items": items})
+
+

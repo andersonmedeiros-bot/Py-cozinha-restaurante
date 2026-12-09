@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-
+from django.urls import path
+from cozinha import views
 urlpatterns = [
+    path("items/", views.item_list, name="item-list"),
     path('admin/', admin.site.urls),
 ]
