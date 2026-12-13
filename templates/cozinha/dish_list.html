@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Dishes</h1>
+  <a href="{% url 'dish-create' %}">Add Dish</a>
+
+  <ul>
+    {% for dish in dish_list %}
+      <li>
+        <a href="{% url 'dish-detail' pk=dish.pk %}">{{ dish.name }}</a>
+        — {{ dish.dish_type.name }} (${{ dish.price }})
+        <a href="{% url 'dish-update' pk=dish.pk %}">Edit</a>
+        <a href="{% url 'dish-delete' pk=dish.pk %}">Delete</a>
+      </li>
+    {% empty %}
+      <li>No dishes yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

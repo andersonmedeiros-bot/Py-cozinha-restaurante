@@ -1,7 +1,55 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
-class Item(models.Model):
-    title = models.CharField(max_length=100)
-    description = models.TextField()
+class DishType(models.Model):
+    name = models.CharField(max_length=255, unique=True)
 
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Cook(AbstractUser):
+    years_of_experience = models.IntegerField(default=0)
+
+    class Meta:
+        verbose_name = "Cook"
+        verbose_name_plural = "Cooks"
+
+    def __str__(self) -> str:
+        return f"{self.username} ({self.first_name} {self.last_name})".strip()
+
+    groups = models.ManyToManyField(
+        "auth.Group",
+        related_name="cooks",
+        blank=True,
+    )
+    user_permissions = models.ManyToManyField(
+        "auth.Permission",
+        related_name="cook_permissions",
+        blank=True,
+    )
+
+class Dish(models.Model):
+    name = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    price = models.DecimalField(max_digits=7, decimal_places=2)
+    dish_type = models.ForeignKey(
+        DishType,
+        on_delete=models.CASCADE,
+        related_name="dishes",
+    )
+    cooks = models.ManyToManyField(
+        Cook,
+        related_name="dishes",
+        blank=True,
+    )
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return self.name

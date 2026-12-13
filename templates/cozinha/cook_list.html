@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Cooks</h1>
+  <a href="{% url 'cook-create' %}">Add Cook</a>
+
+  <ul>
+    {% for cook in cook_list %}
+      <li>
+        <a href="{% url 'cook-detail' pk=cook.pk %}">{{ cook.username }}</a>
+        ({{ cook.years_of_experience }} yrs exp)
+        <a href="{% url 'cook-update' pk=cook.pk %}">Edit</a>
+        <a href="{% url 'cook-delete' pk=cook.pk %}">Delete</a>
+      </li>
+    {% empty %}
+      <li>No cooks yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
