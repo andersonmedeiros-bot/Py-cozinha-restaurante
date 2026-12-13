@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{% if object %}Update Dish Type{% else %}Create Dish Type{% endif %}</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    <a href="{% url 'dish-type-list' %}">Cancel</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Dish Types</h1>
+  <a href="{% url 'dish-type-create' %}">Add Dish Type</a>
+
+  <ul>
+    {% for dish_type in dish_type_list %}
+      <li>
+        {{ dish_type.name }}
+        <a href="{% url 'dish-type-update' pk=dish_type.pk %}">Edit</a>
+        <a href="{% url 'dish-type-delete' pk=dish_type.pk %}">Delete</a>
+      </li>
+    {% empty %}
+      <li>No dish types yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
